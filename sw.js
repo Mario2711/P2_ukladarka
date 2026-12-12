@@ -1,4 +1,4 @@
-const C = 'ukladarka-p2-v91';
+const C = 'ukladarka-p2-v92';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(FILES))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('ukladarka-p2') && n !== C).map(n => caches.delete(n)))).then(() => self.clients.claim())));
